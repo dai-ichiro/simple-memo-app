@@ -1,0 +1,33 @@
+[package]
+name = "my-memo"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+hot = ["rune/hot"]
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "af7e2ae2b4fa560a7aa05356e74c32f0a46aabb6", features = ["native-file-dialog"] }
+
+# Cargo does not inherit [patch.crates-io] from dependencies; keep these on the same URL and rev as `rune`.
+[patch.crates-io]
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "af7e2ae2b4fa560a7aa05356e74c32f0a46aabb6" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "af7e2ae2b4fa560a7aa05356e74c32f0a46aabb6" }
+winit = { git = "https://github.com/anomalyco/rune", rev = "af7e2ae2b4fa560a7aa05356e74c32f0a46aabb6" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "af7e2ae2b4fa560a7aa05356e74c32f0a46aabb6" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "af7e2ae2b4fa560a7aa05356e74c32f0a46aabb6" }
+accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "af7e2ae2b4fa560a7aa05356e74c32f0a46aabb6" }
+accesskit_atspi_common = { git = "https://github.com/anomalyco/rune", rev = "af7e2ae2b4fa560a7aa05356e74c32f0a46aabb6" }
+accesskit_unix = { git = "https://github.com/anomalyco/rune", rev = "af7e2ae2b4fa560a7aa05356e74c32f0a46aabb6" }
+accesskit_macos = { git = "https://github.com/anomalyco/rune", rev = "af7e2ae2b4fa560a7aa05356e74c32f0a46aabb6" }
+
+[profile.rune-hot]
+inherits = "dev"
+debug = 0
+incremental = true
+
+[profile.rune-hot.package.png]
+opt-level = 3
+
+[profile.rune-hot.package.fdeflate]
+opt-level = 3
