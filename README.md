@@ -16,6 +16,37 @@ Rune で作ったシンプルなメモ帳アプリ。
 | Ctrl+T (Ctrl+N) / Ctrl+W | 新しいタブ / タブを閉じる |
 | Ctrl++ / Ctrl+- / Ctrl+0 | 拡大 / 縮小 / 100% に戻す |
 
+## ビルド手順
+
+### 必要なもの
+
+- [Git](https://git-scm.com/)
+- [Rust](https://www.rust-lang.org/ja/tools/install)（`rustup` で最新の stable を入れる。edition 2024 を使うため 1.85 以上が必要）
+- Windows の場合は [Visual Studio Build Tools](https://visualstudio.microsoft.com/ja/downloads/)（「C++ によるデスクトップ開発」ワークロード）。`rustup` のインストーラーが案内してくれる
+
+### クローンしてビルド
+
+```sh
+git clone https://github.com/dai-ichiro/simple-memo-app.git
+cd simple-memo-app
+cargo build --release
+```
+
+初回は依存ライブラリ（Rune 本体を含む）を GitHub から取得してビルドするため、数分かかる。インターネット接続が必要。
+
+ビルドが終わると、実行ファイルが次の場所にできる。
+
+- Windows: `target\release\my-memo.exe`
+- その他の OS: `target/release/my-memo`
+
+### 実行
+
+```sh
+cargo run --release
+```
+
+または、できあがった実行ファイルを直接ダブルクリック（コマンドラインから起動）してもよい。実行ファイルは単体で動くので、好きな場所にコピーして使える。
+
 ## Develop
 
 ```sh
