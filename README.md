@@ -23,7 +23,11 @@ Rune で作ったシンプルなメモ帳アプリ。
 - [Git](https://git-scm.com/)
 - [Rust](https://www.rust-lang.org/ja/tools/install)（`rustup` で最新の stable を入れる。edition 2024 を使うため 1.85 以上が必要）
 - Windows の場合は [Visual Studio Build Tools](https://visualstudio.microsoft.com/ja/downloads/)（「C++ によるデスクトップ開発」ワークロード）。`rustup` のインストーラーが案内してくれる
-
+- Linux の場合は *libxkbcommon-dev* が必要です。
+  ```
+  sudo apt install libxkbcommon-dev
+  ```
+  
 ### クローンしてビルド
 
 ```sh
