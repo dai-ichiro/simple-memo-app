@@ -587,4 +587,36 @@ mod tests {
         rt.frame(1.0 / 60.0);
         assert_eq!(rt.state.settings.font_size, 16.0);
     }
+
+    #[test]
+    fn wrapping_can_be_turned_back_on() {
+        // 状態を先に作る（起動後に rt.state を直接書き換えてもビューは再構築されない）。
+        let mut st = State::in_memory();
+        st.current_mut().editor = rune::TextEdit::new("あいうえお漢字テスト、".repeat(400));
+        let mut rt = Runtime::new(st, view::view, (760.0, 520.0), Env { system_dark: false, scale: 2.0 });
+        rt.frame(1.0 / 60.0);
+        let size = |rt: &Runtime<State>| {
+            let r = rt.presented("editor").unwrap().0;
+            (r[2], r[3])
+        };
+        let (w, h) = size(&rt);
+        assert!(w <= 760.0 && h > 300.0, "wrapped at viewport width: {w}x{h}");
+        rt.click("wrap");
+        let (w_off, h_off) = size(&rt);
+        assert!(w_off > 760.0 && h_off <= 300.0, "nowrap overflows sideways: {w_off}x{h_off}");
+        rt.click("wrap");
+        assert_eq!(size(&rt), (w, h), "turning wrap back on must wrap again");
+    }
+
+    #[test]
+    fn long_words_without_spaces_wrap_too() {
+        for txt in ["abcdefghij".repeat(800), "https://example.com/path?q=1&x=2/".repeat(200), "hello world foo bar ".repeat(400)] {
+            let mut st = State::in_memory();
+            st.current_mut().editor = rune::TextEdit::new(txt.clone());
+            let mut rt = Runtime::new(st, view::view, (760.0, 520.0), Env { system_dark: false, scale: 2.0 });
+            rt.frame(1.0 / 60.0);
+            let r = rt.presented("editor").unwrap().0;
+            assert!(r[2] <= 760.0 && r[3] > 300.0, "{} は折り返されるはず: {}x{}", &txt[..10], r[2], r[3]);
+        }
+    }
 }

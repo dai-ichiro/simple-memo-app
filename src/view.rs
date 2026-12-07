@@ -164,9 +164,13 @@ fn editor(s: &State, t: Theme, dark: bool) -> El {
         // Return は送信ではなく改行にする。
         .on_submit(|s: &mut State, _| s.current_mut().editor.insert("\n"));
 
-    let scroller = col().key("editor-scroll").w_full().grow(1.0).min_h(0.0).px(16.0).py(12.0);
+    // 折り返しの切り替えでスクロール軸が変わるため、モードごとにキーを分けて作り直させる
+    // （同じキーのまま scroll_xy → scroll に戻すと、横に伸びたレイアウトが残って折り返されない）。
+    let scroller_key = if s.settings.wrap { "editor-scroll-wrap" } else { "editor-scroll-nowrap" };
+    let scroller = col().key(scroller_key).w_full().grow(1.0).min_h(0.0).px(16.0).py(12.0);
     let scroller = if s.settings.wrap {
-        field = field.w_full();
+        // スペースのない長い英数字（URL など）も行末で折る。通常の単語はスペースで折れる。
+        field = field.w_full().wrap_anywhere();
         scroller.scroll(ScrollSpec::default())
     } else {
         field = field.nowrap().min_w(200.0);
